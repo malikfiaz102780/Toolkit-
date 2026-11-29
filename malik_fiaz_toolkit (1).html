@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malik Fiaz — All-In-One Toolkit & Social Media Hub</title>
+  <style>
+    :root {
+      --bg: #060608;
+      --panel: #0d0d12;
+      --panel-2: #14141d;
+      --red: #e11d48;
+      --red-bright: #ff2a55;
+      --red-dim: rgba(225, 29, 72, 0.16);
+      --border: rgba(225, 29, 72, 0.38);
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 6%, rgba(225, 29, 72, 0.16), transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 6, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--red);
+      background: var(--red-dim);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--red-bright);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 10px var(--red-bright);
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .nav-drawer {
+      display: none;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      padding: 12px 18px;
+      gap: 10px;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+    }
+
+    .nav-drawer a {
+      padding: 6px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-drawer a:hover {
+      color: var(--red-bright);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 26px;
+    }
+
+    .sys-tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--red-bright);
+      border: 1px solid var(--border);
+      background: var(--red-dim);
+      padding: 5px 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 3.6rem);
+      line-height: 1.05;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--red-bright);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--red);
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-bright);
+    }
+
+    .btn-outline {
+      background: var(--red-dim);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-bright);
+      background: rgba(225, 29, 72, 0.28);
+    }
+
+    .meta-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .meta-strip strong {
+      color: var(--red-bright);
+    }
+
+    /* Radar */
+    .radar-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 28px 0 10px;
+    }
+
+    .radar {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.14) 0%, transparent 70%);
+    }
+
+    .radar::before {
+      content: "";
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      border: 1px dashed rgba(225, 29, 72, 0.45);
+    }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(255, 42, 85, 0.38), transparent 32%);
+      animation: spin 4.5s linear infinite;
+    }
+
+    .hex {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--red-bright);
+      background: rgba(13, 13, 18, 0.95);
+      display: grid;
+      place-items: center;
+      font-family: monospace;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--red-bright);
+      transform: rotate(45deg);
+    }
+
+    .hex span {
+      transform: rotate(-45deg);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-kicker {
+      font-family: monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 6vw, 2.35rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 24px;
+      font-size: 0.92rem;
+    }
+
+    /* Search & Filter */
+    .search-box {
+      margin-bottom: 14px;
+    }
+
+    .search-input,
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.93rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-input:focus,
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--red-bright);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--red-bright);
+      pointer-events: none;
+    }
+
+    .card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+    }
+
+    .card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid;
+      border-right: 2px solid;
+    }
+
+    .thumb {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(135deg, #1f0a12, #0d0d15);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      color: var(--red-bright);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .cat-label {
+      font-size: 0.74rem;
+      font-family: monospace;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .open-btn {
+      display: block;
+      text-align: center;
+      padding: 11px 14px;
+      border: 1px solid var(--red);
+      background: var(--red-dim);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .open-btn:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Social Media Unban & Report Center */
+    .hub-box {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .mode-btn.active-unban {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .mode-btn.active-ban {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--red-bright);
+      color: #fda4af;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .form-textarea {
+      min-height: 165px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .hub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .support-note {
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: var(--panel-2);
+      border-left: 3px solid var(--red-bright);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .support-note strong {
+      color: var(--text);
+    }
+
+    /* About Box */
+    .about-box {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 24px 20px;
+    }
+
+    .about-brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--red-bright);
+      margin-bottom: 4px;
+    }
+
+    .about-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .about-box p {
+      color: #d1d5db;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .about-tags {
+      font-family: monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--red-bright);
+      margin: 18px 0 20px;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .footer-brand {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .footer-tag {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--red-bright);
+    }
+
+    .copy {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">MF</span>
+        <span>MALIK FIAZ</span>
+        <span class="status-dot" title="System Online"></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+    </div>
+    <nav class="nav-drawer" id="navDrawer">
+      <a href="#tools">Tool Matrix</a>
+      <a href="#social-center">Social Unban &amp; Report Center</a>
+      <a href="#about">About Malik Fiaz</a>
+      <a href="https://whatsapp.com/channel/0029VbDFAIv8vd1SmiyHe02l" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="sys-tag">[ SYSTEM ONLINE // MALIK FIAZ NETWORK ]</div>
+        <h1>ENTER THE <span>MALIK FIAZ</span> TOOLKIT.</h1>
+        <p>All APKs, Termux methods, web tools, APIs, and the All Social Media Unban &amp; Report Appeal Center in one unified dark cyber hub.</p>
+
+        <div class="hero-actions">
+          <a href="#tools" class="btn btn-primary">[ EXPLORE TOOLS → ]</a>
+          <a href="#social-center" class="btn btn-outline">[ SOCIAL UNBAN / REPORT ]</a>
+          <a href="https://whatsapp.com/channel/0029VbDFAIv8vd1SmiyHe02l" target="_blank" rel="noopener noreferrer" class="btn btn-outline">[ JOIN OUR CHANNEL ]</a>
+        </div>
+
+        <div class="meta-strip">
+          <span>CREATOR: <strong>MALIK FIAZ</strong></span>
+          <span>CHANNEL: <strong>𝑫𝑨𝑹𝑲 𝑯𝑨𝑪𝑲𝑬𝑹 ☠️ 🦋✨</strong></span>
+          <span>TOTAL TOOLS: <strong>11+</strong></span>
+          <span>STATUS: <strong>ONLINE</strong></span>
+        </div>
+
+        <div class="radar-wrap">
+          <div class="radar">
+            <div class="radar-sweep"></div>
+            <div class="hex"><span>MF</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL MATRIX -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-kicker">[ AVAILABLE RESOURCES ]</div>
+        <h2 class="section-title">THE TOOL MATRIX</h2>
+        <p class="section-sub">Search or filter APKs, Methods, Web Apps, and APIs added by Malik Fiaz.</p>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search tools, APKs, methods, web links..." />
+        </div>
+
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-cat="All">All</button>
+          <button class="filter-btn" data-cat="Malik-Apk">Malik-Apk</button>
+          <button class="filter-btn" data-cat="Malik-Method">Malik-Method</button>
+          <button class="filter-btn" data-cat="Web-Tools">Web-Tools</button>
+        </div>
+
+        <div class="grid" id="toolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ALL SOCIAL MEDIA UNBAN & REPORT APPEAL CENTER -->
+    <section class="section" id="social-center">
+      <div class="container">
+        <div class="section-kicker">[ ACCOUNT RECOVERY &amp; VIOLATION REPORTING ]</div>
+        <h2 class="section-title">ALL SOCIAL MEDIA UNBAN &amp; BAN REPORT</h2>
+        <p class="section-sub">Generate official unban appeals or policy-violation report messages and open official support/email channels for WhatsApp, Instagram, Facebook, TikTok, Telegram, YouTube &amp; X.</p>
+
+        <div class="hub-box">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active-unban" id="unbanModeBtn">🔓 UNBAN APPEAL GENERATOR</button>
+            <button type="button" class="mode-btn" id="banModeBtn">🚫 BAN / VIOLATION REPORT</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="platformSelect">Select Social Platform</label>
+              <select id="platformSelect" class="form-select">
+                <option value="whatsapp">WhatsApp</option>
+                <option value="instagram">Instagram</option>
+                <option value="facebook">Facebook</option>
+                <option value="tiktok">TikTok</option>
+                <option value="telegram">Telegram</option>
+                <option value="youtube">YouTube</option>
+                <option value="twitter">X (Twitter)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="targetInput" id="targetLabel">Your Phone Number / Username / Link</label>
+              <input type="text" id="targetInput" class="form-input" placeholder="+923001234567 or @username" />
+            </div>
+
+            <div class="field-group">
+              <label for="reasonSelect" id="reasonLabel">Appeal / Report Reason</label>
+              <select id="reasonSelect" class="form-select"></select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="appealOutput">Generated Official Message (Editable)</label>
+            <textarea id="appealOutput" class="form-textarea"></textarea>
+          </div>
+
+          <div class="hub-actions">
+            <button type="button" class="btn btn-primary" id="generateBtn">⚡ GENERATE MESSAGE</button>
+            <button type="button" class="btn btn-outline" id="copyBtn">📋 COPY TEXT</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="emailBtn">✉️ SEND VIA EMAIL</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="portalBtn">🌐 OFFICIAL SUPPORT PORTAL ↗</a>
+          </div>
+
+          <div class="support-note" id="supportNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-kicker">[ ABOUT THE PROJECT ]</div>
+        <h2 class="section-title">ABOUT MALIK FIAZ</h2>
+
+        <div class="about-box">
+          <div class="about-brand">Malik Fiaz</div>
+          <div class="about-sub">Digital Tools, APKs, Methods &amp; Social Media Utilities</div>
+          <p>Malik Fiaz toolkit brings together verified APKs, Termux methods, web utilities, APIs, and official social media appeal &amp; reporting templates in one fast mobile-ready interface.</p>
+          <p>Join the official WhatsApp channel for latest releases, updates, and new tools.</p>
+
+          <div class="about-tags">EXPLORE. LEARN. CREATE. EVOLVE.</div>
+
+          <a href="https://whatsapp.com/channel/0029VbDFAIv8vd1SmiyHe02l" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+            [ JOIN 𝑫𝑨𝑹𝑲 𝑯𝑨𝑪𝑲𝑬𝑹 ☠️ 🦋✨ CHANNEL ↗ ]
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">MALIK FIAZ</div>
+      <div class="footer-tag">Malik Fiaz All-In-One Toolkit. One Hub.</div>
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#social-center">Unban / Report</a>
+        <a href="#about">About</a>
+        <a href="https://whatsapp.com/channel/0029VbDFAIv8vd1SmiyHe02l" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+      </div>
+      <div class="copy">© 2026 Malik Fiaz. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const TOOLS = [
+      {
+        name: "MT Manager ZIP",
+        category: "Malik-Apk",
+        description: "MT Manager package archive for APK inspection, resources, and editing.",
+        url: "https://www.mediafire.com/file/xtby2e7gujo18wy/Mt_Manager_By_Dark-Empire_.zip/file",
+        badge: "MT MANAGER ZIP"
+      },
+      {
+        name: "Powerful Hack (Prank APK)",
+        category: "Malik-Apk",
+        description: "Prank APK application shared for fun and entertainment testing.",
+        url: "https://www.mediafire.com/file/69pr3mrjbr3xxyi/Powerful_Hack_By_DarkEmpire.apk/file",
+        badge: "PRANK APK"
+      },
+      {
+        name: "OTP-Hak (Mobile Virus)",
+        category: "Malik-Apk",
+        description: "OTP-Hak mobile virus test APK package added to the collection.",
+        url: "https://www.mediafire.com/file/6yjx46jlioehm2v/Otp-Hak.apk/file",
+        badge: "OTP-HAK APK"
+      },
+      {
+        name: "Hacking Style Name on Termux",
+        category: "Malik-Method",
+        description: "Full step-by-step method archive on how to write hacking style name on Termux.",
+        url: "https://www.mediafire.com/file/i7we6ojlhvdjwom/How-To-Write-Hacking-Style-Name-on-Termux-Full-Method.zip/file",
+        badge: "TERMUX STYLISH NAME"
+      },
+      {
+        name: "Replit Premium Free Method",
+        category: "Malik-Method",
+        description: "Complete guide archive on how to get Replit Premium for free.",
+        url: "https://www.mediafire.com/file/6l56ikdww7wjpn0/How-To-Get-Replit-Permuim-In-Free-Method-By-Empire.zip/file",
+        badge: "REPLIT PREMIUM METHOD"
+      },
+      {
+        name: "Crash Device With Termux Method",
+        category: "Malik-Method",
+        description: "Termux method archive shared by Dark-Empire Tech.",
+        url: "https://www.mediafire.com/file/hx2dg279nqfzc99/Crash_Device_With_Termux_Method_By_Dark-Empire_Tech.zip/file",
+        badge: "TERMUX CRASH METHOD"
+      },
+      {
+        name: "Ban Any WhatsApp Channel Method",
+        category: "Malik-Method",
+        description: "Method archive on reporting WhatsApp channels using links.",
+        url: "https://www.mediafire.com/file/mzs8j592ia7onym/Ban_Any_WhatsApp_Channel_With_One_Report_Using_links.zip/file",
+        badge: "WA CHANNEL REPORT"
+      },
+      {
+        name: "Call Anyone Without Showing Number",
+        category: "Malik-Method",
+        description: "Private calling method archive shared by Malik Fiaz.",
+        url: "https://www.mediafire.com/file/8fe15v199rlxmi2/Call-Anyone-without-Showing-Number-Method-By-DARK-EMPIRE.zip/file",
+        badge: "PRIVATE CALL METHOD"
+      },
+      {
+        name: "Mobile Slow & Hang Issue Solve",
+        category: "Malik-Method",
+        description: "Optimization method archive to fix mobile lag, slow speed, and hanging issues.",
+        url: "https://www.mediafire.com/file/q7axnybs0hnf7o0/Mobile_slow_and_hang_issue_slove_by_Dark-Empire.zip/file",
+        badge: "FIX MOBILE HANG"
+      },
+      {
+        name: "Secret Message Share Web",
+        category: "Web-Tools",
+        description: "Online secret message sharing web app hosted on Vercel.",
+        url: "https://empire-secert-message-share.vercel.app/",
+        badge: "SECRET MESSAGE WEB"
+      },
+      {
+        name: "SMS Bomb API v01",
+        category: "Web-Tools",
+        description: "Web API endpoint for SMS testing (replace number parameter in URL).",
+        url: "https://nexgen-tech-sms-bomb-api-v-01.vercel.app/api?number=0300",
+        badge: "SMS API V01"
+      }
+    ];
+
+    let activeCategory = "All";
+    const toolsGrid = document.getElementById("toolsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBar = document.getElementById("filterBar");
+    const menuBtn = document.getElementById("menuBtn");
+    const navDrawer = document.getElementById("navDrawer");
+
+    menuBtn.addEventListener("click", () => navDrawer.classList.toggle("open"));
+    navDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navDrawer.classList.remove("open"));
+    });
+
+    function renderTools() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = TOOLS.filter((item) => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const matchesText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesText;
+      });
+
+      if (!filtered.length) {
+        toolsGrid.innerHTML = `<div class="card"><p>No matching tool found.</p></div>`;
+        return;
+      }
+
+      toolsGrid.innerHTML = filtered
+        .map(
+          (tool) => `
+          <article class="card">
+            <div>
+              <div class="thumb">${tool.badge}</div>
+              <div class="cat-label">${tool.category}</div>
+              <h3>${tool.name}</h3>
+              <p>${tool.description}</p>
+            </div>
+            <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="open-btn">OPEN TOOL ↗</a>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderTools();
+    });
+
+    searchInput.addEventListener("input", renderTools);
+    renderTools();
+
+    /* Social Media Unban & Report Generator */
+    const PLATFORMS = {
+      whatsapp: {
+        name: "WhatsApp",
+        email: "support@support.whatsapp.com",
+        portal: "https://www.whatsapp.com/contact/",
+        note: "Official WhatsApp Support Email: support@support.whatsapp.com | Use the In-App 'Request a Review' button as well."
+      },
+      instagram: {
+        name: "Instagram",
+        email: "support@instagram.com",
+        portal: "https://help.instagram.com/",
+        note: "Open Instagram Help Center to submit disabled account appeal or report abusive profiles/links."
+      },
+      facebook: {
+        name: "Facebook",
+        email: "disabled@fb.com",
+        portal: "https://www.facebook.com/help/",
+        note: "Use Facebook Help Center or appeal form directly from your locked/disabled login screen."
+      },
+      tiktok: {
+        name: "TikTok",
+        email: "feedback@tiktok.com",
+        portal: "https://www.tiktok.com/legal/report/feedback",
+        note: "Submit TikTok feedback/appeal form with your @username and registered email/phone."
+      },
+      telegram: {
+        name: "Telegram",
+        email: "recover@telegram.org",
+        portal: "https://telegram.org/support",
+        note: "For banned phone numbers send email to recover@telegram.org; for spam/abuse reports use abuse@telegram.org."
+      },
+      youtube: {
+        name: "YouTube",
+        email: "support@youtube.com",
+        portal: "https://support.google.com/youtube/answer/2802168",
+        note: "Submit channel suspension appeal or report policy-violating channels via YouTube Help."
+      },
+      twitter: {
+        name: "X (Twitter)",
+        email: "support@x.com",
+        portal: "https://help.x.com/en/forms/account-access/appeals",
+        note: "Use X official Appeals & Account Access portal while logged into the suspended handle."
+      }
+    };
+
+    const UNBAN_REASONS = [
+      "Mistaken / Automated System Ban",
+      "Account Hacked & Compromised",
+      "False Mass Reporting by Others",
+      "Temporary Restriction Review Request"
+    ];
+
+    const BAN_REASONS = [
+      "Scam, Fraud, or Phishing Activity",
+      "Impersonation / Fake Profile",
+      "Harassment, Hate Speech, or Threats",
+      "Spam / Malicious Links Distribution"
+    ];
+
+    let currentMode = "unban";
+    const unbanModeBtn = document.getElementById("unbanModeBtn");
+    const banModeBtn = document.getElementById("banModeBtn");
+    const platformSelect = document.getElementById("platformSelect");
+    const targetInput = document.getElementById("targetInput");
+    const targetLabel = document.getElementById("targetLabel");
+    const reasonSelect = document.getElementById("reasonSelect");
+    const appealOutput = document.getElementById("appealOutput");
+    const generateBtn = document.getElementById("generateBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const emailBtn = document.getElementById("emailBtn");
+    const portalBtn = document.getElementById("portalBtn");
+    const supportNote = document.getElementById("supportNote");
+
+    function populateReasons() {
+      const list = currentMode === "unban" ? UNBAN_REASONS : BAN_REASONS;
+      reasonSelect.innerHTML = list.map((r) => `<option value="${r}">${r}</option>`).join("");
+      targetLabel.textContent =
+        currentMode === "unban"
+          ? "Your Banned Number / Username / Email"
+          : "Target Profile Link / Username / Number to Report";
+      targetInput.placeholder =
+        currentMode === "unban" ? "+923001234567 or @your_username" : "https://... or @target_username";
+    }
+
+    function updateAppeal() {
+      const pKey = platformSelect.value;
+      const p = PLATFORMS[pKey];
+      const target = targetInput.value.trim() || "[ENTER NUMBER / USERNAME / LINK]";
+      const reason = reasonSelect.value;
+
+      let subject = "";
+      let body = "";
+
+      if (currentMode === "unban") {
+        subject = `${p.name} Account Unban Appeal — ${target}`;
+        body = `Dear ${p.name} Support Team,
+
+My ${p.name} account (${target}) was recently restricted/banned. I believe this action occurred due to: ${reason}.
+
+I always respect ${p.name}'s Terms of Service and Community Guidelines and have not intentionally violated any platform rules. Kindly review my account activity manually and restore access as soon as possible.
+
+Account Details: ${target}
+Platform: ${p.name}
+
+Thank you for your time and assistance.
+Regards,
+Account Owner`;
+      } else {
+        subject = `Policy Violation Report on ${p.name} — ${target}`;
+        body = `Dear ${p.name} Trust & Safety Team,
+
+I would like to formally report a ${p.name} account/channel/link (${target}) for violating your Community Guidelines and Terms of Service.
+
+Violation Category: ${reason}
+Reported Target: ${target}
+
+This account/content poses a risk to users on ${p.name}. Please investigate this report and take appropriate enforcement action in accordance with your platform policies.
+
+Thank you for keeping the community safe.`;
+      }
+
+      appealOutput.value = body;
+      const recipient = currentMode === "ban" && pKey === "telegram" ? "abuse@telegram.org" : p.email;
+      emailBtn.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      portalBtn.href = p.portal;
+      supportNote.innerHTML = `<strong>${p.name} Official Route:</strong> ${p.note}`;
+    }
+
+    unbanModeBtn.addEventListener("click", () => {
+      currentMode = "unban";
+      unbanModeBtn.className = "mode-btn active-unban";
+      banModeBtn.className = "mode-btn";
+      populateReasons();
+      updateAppeal();
+    });
+
+    banModeBtn.addEventListener("click", () => {
+      currentMode = "ban";
+      banModeBtn.className = "mode-btn active-ban";
+      unbanModeBtn.className = "mode-btn";
+      populateReasons();
+      updateAppeal();
+    });
+
+    platformSelect.addEventListener("change", updateAppeal);
+    reasonSelect.addEventListener("change", updateAppeal);
+    targetInput.addEventListener("input", updateAppeal);
+    generateBtn.addEventListener("click", updateAppeal);
+
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(appealOutput.value);
+      const old = copyBtn.textContent;
+      copyBtn.textContent = "✅ COPIED!";
+      setTimeout(() => (copyBtn.textContent = old), 1500);
+    });
+
+    populateReasons();
+    updateAppeal();
+  </script>
+</body>
+</html>
