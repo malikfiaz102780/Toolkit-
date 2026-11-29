@@ -16,7 +16,6 @@
       --text: #f8fafc;
       --muted: #9ca3af;
       --green: #10b981;
-      --amber: #f59e0b;
     }
 
     * {
@@ -58,7 +57,6 @@
       padding: 0 18px;
     }
 
-    /* Top Navbar */
     header {
       position: sticky;
       top: 0;
@@ -137,7 +135,6 @@
       color: var(--red-bright);
     }
 
-    /* Hero */
     .hero {
       padding: 40px 0 26px;
     }
@@ -231,7 +228,6 @@
       color: var(--red-bright);
     }
 
-    /* Radar */
     .radar-wrap {
       display: flex;
       justify-content: center;
@@ -292,7 +288,6 @@
       }
     }
 
-    /* Section Headers */
     .section {
       padding: 36px 0;
     }
@@ -323,7 +318,6 @@
       font-size: 0.92rem;
     }
 
-    /* Search & Filter */
     .search-box {
       margin-bottom: 14px;
     }
@@ -373,7 +367,6 @@
       color: #fff;
     }
 
-    /* Cards Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
@@ -469,7 +462,6 @@
       color: #fff;
     }
 
-    /* Social Media Unban & Report Center */
     .hub-box {
       position: relative;
       background: var(--panel);
@@ -550,7 +542,6 @@
       color: var(--text);
     }
 
-    /* About Box */
     .about-box {
       position: relative;
       background: var(--panel);
@@ -586,7 +577,6 @@
       text-transform: uppercase;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0 36px;
@@ -661,7 +651,7 @@
         <div class="meta-strip">
           <span>CREATOR: <strong>MALIK FIAZ</strong></span>
           <span>CHANNEL: <strong>𝑫𝑨𝑹𝑲 𝑯𝑨𝑪𝑲𝑬𝑹 ☠️ 🦋✨</strong></span>
-          <span>TOTAL TOOLS: <strong>11+</strong></span>
+          <span>TOTAL TOOLS: <strong>12+</strong></span>
           <span>STATUS: <strong>ONLINE</strong></span>
         </div>
 
@@ -674,7 +664,6 @@
       </div>
     </section>
 
-    <!-- TOOL MATRIX -->
     <section class="section" id="tools">
       <div class="container">
         <div class="section-kicker">[ AVAILABLE RESOURCES ]</div>
@@ -692,11 +681,18 @@
           <button class="filter-btn" data-cat="Web-Tools">Web-Tools</button>
         </div>
 
+        <div class="hub-box" style="margin-bottom: 22px; padding: 16px;">
+          <div class="cat-label" style="margin-bottom: 8px;">[ QUICK SMS API LAUNCHER — NUMBER: 249113737772 ]</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <input type="text" id="apiNumberInput" class="form-input" value="249113737772" placeholder="Enter Number (e.g. 249113737772...)" style="flex: 1; min-width: 200px;" />
+            <a href="https://nexgen-tech-sms-bomb-api-v-01.vercel.app/api?number=249113737772" target="_blank" rel="noopener noreferrer" id="apiLaunchBtn" class="btn btn-primary">OPEN API WITH NUMBER ↗</a>
+          </div>
+        </div>
+
         <div class="grid" id="toolsGrid"></div>
       </div>
     </section>
 
-    <!-- ALL SOCIAL MEDIA UNBAN & REPORT APPEAL CENTER -->
     <section class="section" id="social-center">
       <div class="container">
         <div class="section-kicker">[ ACCOUNT RECOVERY &amp; VIOLATION REPORTING ]</div>
@@ -725,7 +721,7 @@
 
             <div class="field-group">
               <label for="targetInput" id="targetLabel">Your Phone Number / Username / Link</label>
-              <input type="text" id="targetInput" class="form-input" placeholder="+923001234567 or @username" />
+              <input type="text" id="targetInput" class="form-input" value="249113737772" placeholder="+923001234567 or @username" />
             </div>
 
             <div class="field-group">
@@ -751,7 +747,6 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-kicker">[ ABOUT THE PROJECT ]</div>
@@ -861,11 +856,18 @@
         badge: "SECRET MESSAGE WEB"
       },
       {
-        name: "SMS Bomb API v01",
+        name: "Target Number Entry (249113737772)",
         category: "Web-Tools",
-        description: "Web API endpoint for SMS testing (replace number parameter in URL).",
+        description: "Saved target number 249113737772 added to Malik Fiaz toolkit.",
+        url: "https://nexgen-tech-sms-bomb-api-v-01.vercel.app/api?number=249113737772",
+        badge: "NUM: 249113737772"
+      },
+      {
+        name: "SMS Bomb API v01 (0300)",
+        category: "Web-Tools",
+        description: "Web API endpoint with default number 0300 included (https://nexgen-tech-sms-bomb-api-v-01.vercel.app/api?number=0300).",
         url: "https://nexgen-tech-sms-bomb-api-v-01.vercel.app/api?number=0300",
-        badge: "SMS API V01"
+        badge: "SMS API: 0300"
       }
     ];
 
@@ -927,7 +929,6 @@
     searchInput.addEventListener("input", renderTools);
     renderTools();
 
-    /* Social Media Unban & Report Generator */
     const PLATFORMS = {
       whatsapp: {
         name: "WhatsApp",
@@ -1054,6 +1055,15 @@ Thank you for keeping the community safe.`;
       emailBtn.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       portalBtn.href = p.portal;
       supportNote.innerHTML = `<strong>${p.name} Official Route:</strong> ${p.note}`;
+    }
+
+    const apiNumberInput = document.getElementById("apiNumberInput");
+    const apiLaunchBtn = document.getElementById("apiLaunchBtn");
+    if (apiNumberInput && apiLaunchBtn) {
+      apiNumberInput.addEventListener("input", () => {
+        const num = encodeURIComponent(apiNumberInput.value.trim() || "249113737772");
+        apiLaunchBtn.href = `https://nexgen-tech-sms-bomb-api-v-01.vercel.app/api?number=${num}`;
+      });
     }
 
     unbanModeBtn.addEventListener("click", () => {
